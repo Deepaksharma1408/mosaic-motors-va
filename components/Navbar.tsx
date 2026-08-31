@@ -47,38 +47,6 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full transition-all duration-200">
-      {/* Top Announcement Bar */}
-      <div className="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
-          <div className="flex items-center gap-4 flex-wrap justify-center md:justify-start">
-            <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              25+ Years in Falls Church
-            </span>
-            <span className="hidden sm:inline text-slate-600">|</span>
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <Clock className="w-3.5 h-3.5 text-blue-400" />
-              Mon-Fri 7:30AM - 6:00PM, Sat 8AM - 3PM
-            </span>
-            <span className="hidden lg:inline text-slate-600">|</span>
-            <span className="hidden lg:flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-blue-400" />
-              {SITE_CONFIG.address.formatted}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <a 
-              href={`tel:${SITE_CONFIG.contact.phoneClean}`}
-              className="flex items-center gap-1.5 text-white font-bold hover:text-blue-400 transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-blue-400 fill-blue-400" />
-              <span>{SITE_CONFIG.contact.phone}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
       {/* Main Glass Navigation Bar */}
       <nav className="glass-nav py-3.5 px-4 md:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
