@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="16" fill="#0F172A" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#2563EB" stroke-width="2" opacity="0.6" />
+  
+  <!-- Outer Shield Accent -->
+  <path d="M32 10 L50 18 V32 C50 43 42 51 32 55 C22 51 14 43 14 32 V18 Z" fill="url(#navyGrad)" stroke="#2563EB" stroke-width="2" />
+  
+  <!-- Wrench Icon -->
+  <g transform="translate(32, 32) rotate(-45) translate(-32, -32)">
+    <path d="M35 17 A8 8 0 0 0 24.5 24.5 L17 32 A3 3 0 0 0 21 36 L28.5 28.5 A8 8 0 0 0 35 17 Z M37 20 A3 3 0 1 1 37 14 A3 3 0 0 1 37 20 Z" fill="#F59E0B" />
+    <path d="M29 47 L43 33 A3 3 0 0 0 43 29 L39 25 L25 39 A3 3 0 0 0 25 43 L29 47 Z" fill="#FFFFFF" />
+  </g>
+
+  <!-- Star Gold Accent -->
+  <circle cx="32" cy="22" r="3" fill="#F59E0B" />
+
+  <defs>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+</svg>

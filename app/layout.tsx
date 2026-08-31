@@ -28,11 +28,18 @@ export const metadata: Metadata = {
     "European Car Repair Falls Church"
   ],
   authors: [{ name: SITE_CONFIG.name }],
-  metadataBase: new URL('https://mosaicmotorsva.com'),
+  metadataBase: new URL('https://mosaic-motors-va.vercel.app'),
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' }
+    ],
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
   openGraph: {
     title: `${SITE_CONFIG.name} | Falls Church Auto Repair`,
     description: SITE_CONFIG.tagline,
-    url: 'https://mosaicmotorsva.com',
+    url: 'https://mosaic-motors-va.vercel.app',
     siteName: SITE_CONFIG.name,
     locale: 'en_US',
     type: 'website',
