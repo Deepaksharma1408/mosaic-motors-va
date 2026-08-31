@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { SITE_CONFIG, SERVICES_CATALOG } from '@/lib/siteConfig';
@@ -20,11 +20,15 @@ import {
   Award, 
   DollarSign, 
   Sparkles,
-  ChevronRight
+  Play,
+  Pause,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 
 export default function HomePage() {
   const { openBooking } = useBooking();
+  const [isPlaying, setIsPlaying] = useState(true);
 
   const topServices = SERVICES_CATALOG.slice(0, 6);
 
@@ -58,15 +62,36 @@ export default function HomePage() {
   return (
     <div className="space-y-20 pb-20">
       
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-b from-blue-50/60 via-slate-50 to-white border-b border-slate-200/60">
+      {/* 1. HERO SECTION WITH 70% HEIGHT BACKGROUND VIDEO */}
+      <section className="relative min-h-[70vh] flex items-center pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden bg-slate-900 border-b border-slate-800">
         
-        {/* Background Decorative Pattern */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Background Video Layer (Autoplay, Loop, Muted) */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover opacity-35 filter contrast-110 brightness-90"
+          >
+            <source 
+              src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-mechanic-working-on-a-car-engine-42722-large.mp4" 
+              type="video/mp4" 
+            />
+            {/* Fallback secondary CDN */}
+            <source 
+              src="https://assets.mixkit.co/videos/preview/mixkit-mechanic-inspecting-a-car-engine-42721-large.mp4" 
+              type="video/mp4" 
+            />
+          </video>
 
-        <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
+          {/* Luxury Ambient Overlay Gradients */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-blue-950/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60" />
+          <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Hero Text Column */}
@@ -77,27 +102,27 @@ export default function HomePage() {
               className="lg:col-span-7 space-y-6"
             >
               {/* Trust Badge Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 shadow-sm text-blue-700 font-bold text-xs">
-                <ShieldCheck className="w-4 h-4 text-blue-600" />
-                <span>Falls Church's #1 Rated Auto Repair Shop Since 1999</span>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-400 font-bold text-xs shadow-lg">
+                <ShieldCheck className="w-4 h-4 text-amber-400" />
+                <span>Falls Church&apos;s #1 Rated Auto Repair Facility Since 1999</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.1] tracking-tight">
-                Dealer Quality Auto Repair. <br />
-                <span className="text-gradient-accent">Honest Local Care.</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
+                Dealer Quality Auto Care. <br />
+                <span className="text-gradient-accent">Honest Local Precision.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                Serving <strong>Falls Church, Arlington, and McLean</strong> for over 25 years. From VA State Safety Inspections to complex engine diagnostics and brake service — we fix all makes & models right the first time.
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
+                Serving <strong>Falls Church, Arlington, and McLean</strong> for over 25 years. From VA State Safety Inspections to complex engine diagnostics and ceramic brake service — master mechanics servicing all makes & models.
               </p>
 
               {/* Stats Bar */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-slate-200/80">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-white/10">
                 {SITE_CONFIG.stats.map((stat, i) => (
                   <div key={i} className="space-y-0.5">
-                    <span className="text-2xl font-black text-blue-900 block">{stat.value}</span>
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">{stat.label}</span>
+                    <span className="text-2xl font-black text-white block">{stat.value}</span>
+                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{stat.label}</span>
                   </div>
                 ))}
               </div>
@@ -106,7 +131,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
                 <button
                   onClick={() => openBooking()}
-                  className="flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base shadow-xl shadow-blue-600/30 hover:shadow-blue-600/45 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                  className="flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-base shadow-xl shadow-blue-600/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                 >
                   <Calendar className="w-5 h-5" />
                   <span>Book an Appointment</span>
@@ -114,50 +139,65 @@ export default function HomePage() {
 
                 <a
                   href={`tel:${SITE_CONFIG.contact.phoneClean}`}
-                  className="flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-base border border-slate-200 shadow-md transition-colors"
+                  className="flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-base border border-white/20 backdrop-blur-md shadow-md transition-colors"
                 >
-                  <Phone className="w-5 h-5 text-blue-600" />
+                  <Phone className="w-5 h-5 text-blue-400" />
                   <span>Call {SITE_CONFIG.contact.phone}</span>
                 </a>
               </div>
 
               {/* Features Micro List */}
-              <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-600 pt-2">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-300 pt-2">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Same-Day Appointments
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   All Makes & Models
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  Official VA Inspection
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  Official VA Safety Inspection
                 </span>
               </div>
             </motion.div>
 
-            {/* Hero Image / Visual Card Column */}
+            {/* Hero Live Workshop Video Preview Showcase Column */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="lg:col-span-5 relative"
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] group">
-                <img
-                  src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=1000&q=80"
-                  alt="Mosaic Motors Master Mechanic Service Bay"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 aspect-[4/3] group bg-slate-950">
+                {/* Foreground Video Loop */}
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover"
+                >
+                  <source 
+                    src="https://assets.mixkit.co/videos/preview/mixkit-mechanic-inspecting-a-car-engine-42721-large.mp4" 
+                    type="video/mp4" 
+                  />
+                </video>
 
-                {/* Floating Overlay Badge */}
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg text-slate-900">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+
+                {/* Top Live Badge */}
+                <div className="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-white border border-slate-700 flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Live Workshop Feed</span>
+                </div>
+
+                {/* Floating Overlay Info Badge */}
+                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl text-slate-900">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
+                      <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-md">
                         <Wrench className="w-5 h-5" />
                       </div>
                       <div>
