@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MOCK_SOCIAL_POSTS, SITE_CONFIG } from '@/lib/siteConfig';
-import { Heart, MessageCircle, ExternalLink } from 'lucide-react';
+import { Heart, MessageCircle, ExternalLink, Sparkles } from 'lucide-react';
 
 export default function SocialFeed() {
   const getPlatformIcon = (platform: string) => {
@@ -37,6 +37,7 @@ export default function SocialFeed() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-600 mb-1">
+            <Sparkles className="w-3.5 h-3.5 text-blue-600 animate-spin" style={{ animationDuration: '4s' }} />
             <span>Behind The Scenes</span>
             <span>•</span>
             <span>Live Community Feed</span>
@@ -47,7 +48,9 @@ export default function SocialFeed() {
         </div>
 
         <div className="flex items-center gap-2">
-          <a
+          <motion.a
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             href={SITE_CONFIG.socials.instagram}
             target="_blank"
             rel="noreferrer"
@@ -55,29 +58,30 @@ export default function SocialFeed() {
           >
             <span>@mosaicmotorsva</span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-          </a>
+          </motion.a>
         </div>
       </div>
 
-      {/* Grid of Social Post Cards */}
+      {/* Grid of Social Post Cards with Framer Motion hover & spring physics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {MOCK_SOCIAL_POSTS.map((post, index) => (
           <motion.div
             key={post.id}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.4 }}
-            className="glass-card rounded-2xl overflow-hidden group hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+            whileHover={{ y: -8, scale: 1.02 }}
+            transition={{ duration: 0.35, delay: index * 0.1, type: "spring", stiffness: 300 }}
+            className="glass-card rounded-2xl overflow-hidden group shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between border border-slate-200"
           >
             {/* Image Container */}
             <div className="relative aspect-square overflow-hidden bg-slate-100">
               <img
                 src={post.image}
                 alt={`Social post by ${post.username}`}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
               />
-              <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold text-slate-900 flex items-center gap-1.5 shadow-sm">
+              <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-bold text-slate-900 flex items-center gap-1.5 shadow-md">
                 {getPlatformIcon(post.platform)}
                 <span className="capitalize text-[11px]">{post.platform}</span>
               </div>
@@ -98,10 +102,13 @@ export default function SocialFeed() {
               {/* Engagement Stats */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-semibold">
                 <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1 text-pink-600">
-                    <Heart className="w-3.5 h-3.5 fill-pink-500" />
+                  <motion.span 
+                    whileHover={{ scale: 1.2 }}
+                    className="flex items-center gap-1 text-pink-600 cursor-pointer"
+                  >
+                    <Heart className="w-3.5 h-3.5 fill-pink-500 group-hover:animate-ping" style={{ animationDuration: '2s' }} />
                     <span>{post.likes}</span>
-                  </span>
+                  </motion.span>
                   <span className="flex items-center gap-1 text-slate-600">
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>{post.comments}</span>

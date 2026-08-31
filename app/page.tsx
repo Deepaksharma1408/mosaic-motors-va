@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { SITE_CONFIG, SERVICES_CATALOG } from '@/lib/siteConfig';
 import { useBooking } from '@/context/BookingContext';
 import ServiceCard from '@/components/ServiceCard';
@@ -19,13 +19,27 @@ import {
   ArrowRight, 
   Award, 
   DollarSign, 
-  Sparkles
+  Sparkles,
+  Filter
 } from 'lucide-react';
 
 export default function HomePage() {
   const { openBooking } = useBooking();
+  const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const topServices = SERVICES_CATALOG.slice(0, 6);
+  const categories = [
+    'All',
+    'Routine Maintenance',
+    'Safety & Stopping',
+    'Diagnostics & Electronics',
+    'Drivetrain',
+    'Wheels & Suspension'
+  ];
+
+  const filteredServices = SERVICES_CATALOG.filter(service => {
+    if (selectedCategory === 'All') return true;
+    return service.category === selectedCategory;
+  });
 
   const whyChooseUs = [
     {
@@ -57,75 +71,58 @@ export default function HomePage() {
   return (
     <div className="space-y-20 pb-20">
       
-      {/* 1. HERO SECTION WITH HIGH-RELIABILITY BACKGROUND VIDEO */}
-      <section className="relative min-h-[70vh] flex items-center pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden bg-slate-950 border-b border-slate-800">
+      {/* 1. HERO SECTION WITH FULL-WIDTH SPACIOUS CONTENT & 95% VISIBLE CUSTOM VIDEO */}
+      <section className="relative min-h-[75vh] flex items-center pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden bg-slate-950 border-b border-slate-800">
         
-        {/* Background Video Layer (Autoplay, Loop, Muted, with Poster Fallback) */}
+        {/* Background Layer: 95% Opacity Bright Custom User Video */}
         <div className="absolute inset-0 z-0">
           <video
             autoPlay
             loop
             muted
             playsInline
-            poster="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1600&q=80"
-            className="w-full h-full object-cover opacity-45 filter contrast-125 brightness-90"
+            className="w-full h-full object-cover opacity-95 filter brightness-105 contrast-105"
           >
-            <source 
-              src="https://cdn.coverr.co/videos/coverr-car-mechanic-working-on-a-car-5412/1080p.mp4" 
-              type="video/mp4" 
-            />
-            <source 
-              src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-mechanic-working-on-a-car-engine-42722-large.mp4" 
-              type="video/mp4" 
-            />
+            <source src="/hero-video.mp4" type="video/mp4" />
           </video>
 
-          {/* Fallback Workshop Background Image in case video is blocked */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay pointer-events-none"
-            style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1600&q=80')`
-            }}
-          />
-
-          {/* Luxury Ambient Overlay Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-blue-950/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/70" />
-          <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
+          {/* Light Ambient Overlay Gradients for Perfect Text Contrast */}
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/50 to-slate-950/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40" />
         </div>
 
         <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="max-w-3xl space-y-6">
             
-            {/* Hero Text Column */}
+            {/* Hero Text Content */}
             <motion.div 
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-7 space-y-6"
+              className="space-y-6"
             >
               {/* Trust Badge Pill */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-400 font-bold text-xs shadow-lg">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/25 text-amber-400 font-bold text-xs shadow-xl">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
                 <span>Falls Church&apos;s #1 Rated Auto Repair Facility Since 1999</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight drop-shadow-2xl">
                 Dealer Quality Auto Care. <br />
-                <span className="text-gradient-accent">Honest Local Precision.</span>
+                <span className="text-gradient-accent drop-shadow-xl">Honest Local Precision.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal">
+              <p className="text-base sm:text-lg text-slate-100 leading-relaxed font-bold drop-shadow-lg bg-slate-950/70 p-4 rounded-2xl backdrop-blur-md border border-white/20">
                 Serving <strong>Falls Church, Arlington, and McLean</strong> for over 25 years. From VA State Safety Inspections to complex engine diagnostics and ceramic brake service — master mechanics servicing all makes & models.
               </p>
 
               {/* Stats Bar */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-white/10">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-white/25 bg-slate-950/70 px-4 rounded-2xl backdrop-blur-md border border-white/20">
                 {SITE_CONFIG.stats.map((stat, i) => (
                   <div key={i} className="space-y-0.5">
-                    <span className="text-2xl font-black text-white block">{stat.value}</span>
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{stat.label}</span>
+                    <span className="text-2xl font-black text-white block drop-shadow-md">{stat.value}</span>
+                    <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">{stat.label}</span>
                   </div>
                 ))}
               </div>
@@ -134,7 +131,7 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
                 <button
                   onClick={() => openBooking()}
-                  className="flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-base shadow-xl shadow-blue-600/40 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                  className="flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-base shadow-2xl shadow-blue-600/60 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
                 >
                   <Calendar className="w-5 h-5" />
                   <span>Book an Appointment</span>
@@ -142,7 +139,7 @@ export default function HomePage() {
 
                 <a
                   href={`tel:${SITE_CONFIG.contact.phoneClean}`}
-                  className="flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-base border border-white/20 backdrop-blur-md shadow-md transition-colors"
+                  className="flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-slate-950/85 hover:bg-slate-900 text-white font-extrabold text-base border border-white/25 backdrop-blur-md shadow-xl transition-colors"
                 >
                   <Phone className="w-5 h-5 text-blue-400" />
                   <span>Call {SITE_CONFIG.contact.phone}</span>
@@ -150,79 +147,19 @@ export default function HomePage() {
               </div>
 
               {/* Features Micro List */}
-              <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-300 pt-2">
-                <span className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-white pt-2 drop-shadow-md">
+                <span className="flex items-center gap-1.5 bg-slate-950/75 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Same-Day Appointments
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-1.5 bg-slate-950/75 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   All Makes & Models
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-1.5 bg-slate-950/75 px-3 py-1 rounded-full border border-white/20 backdrop-blur-md">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Official VA Safety Inspection
                 </span>
-              </div>
-            </motion.div>
-
-            {/* Hero Live Workshop Video Showcase Column */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-5 relative"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 aspect-[4/3] group bg-slate-950">
-                {/* Foreground Video Loop with Image Poster Fallback */}
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  poster="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80"
-                  className="w-full h-full object-cover"
-                >
-                  <source 
-                    src="https://cdn.coverr.co/videos/coverr-car-mechanic-working-on-a-car-5412/1080p.mp4" 
-                    type="video/mp4" 
-                  />
-                  <source 
-                    src="https://assets.mixkit.co/videos/preview/mixkit-mechanic-inspecting-a-car-engine-42721-large.mp4" 
-                    type="video/mp4" 
-                  />
-                </video>
-
-                {/* Fallback Workshop Image */}
-                <img
-                  src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80"
-                  alt="Mosaic Motors Master Bay"
-                  className="w-full h-full object-cover absolute inset-0 -z-10"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
-
-                {/* Top Live Badge */}
-                <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-white border border-slate-700 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Live Workshop Feed</span>
-                </div>
-
-                {/* Floating Overlay Info Badge */}
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl text-slate-900">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-md">
-                        <Wrench className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h4 className="font-extrabold text-sm text-slate-900">Master Diagnostic Bay</h4>
-                        <p className="text-xs text-slate-500 font-medium">104 E Broad St, Falls Church, VA</p>
-                      </div>
-                    </div>
-                    <span className="w-3 h-3 rounded-full bg-emerald-500 animate-ping" />
-                  </div>
-                </div>
               </div>
             </motion.div>
 
@@ -234,7 +171,7 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-100">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+            <Sparkles className="w-3.5 h-3.5 text-blue-600 animate-spin" style={{ animationDuration: '4s' }} />
             <span>The Mosaic Motors Standard</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -254,8 +191,9 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.4 }}
-                className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between"
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ delay: idx * 0.1, duration: 0.35 }}
+                className="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between border border-slate-200"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -286,13 +224,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. SERVICES PREVIEW GRID */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+      {/* 3. INTERACTIVE FEATURED SERVICE SOLUTIONS SECTION */}
+      <section className="max-w-7xl mx-auto px-4 md:px-8 py-4 space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 block mb-1">
-              Complete Auto Care
-            </span>
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">
+              <Filter className="w-3.5 h-3.5 text-blue-600" />
+              <span>Interactive Service Catalog</span>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Featured Service Solutions
             </h2>
@@ -307,11 +246,33 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {topServices.map((service) => (
-            <ServiceCard key={service.id} service={service} />
+        {/* Interactive Category Filter Pills Bar */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar border-b border-slate-200/60 pt-2">
+          {categories.map((cat) => (
+            <motion.button
+              key={cat}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all ${
+                selectedCategory === cat
+                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                  : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              }`}
+            >
+              {cat}
+            </motion.button>
           ))}
         </div>
+
+        {/* Dynamic Animated Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <AnimatePresence mode="popLayout">
+            {filteredServices.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </section>
 
       {/* 4. GOOGLE REVIEWS CAROUSEL */}

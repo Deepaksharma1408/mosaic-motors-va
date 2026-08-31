@@ -1,5 +1,4 @@
 // Central configuration and mock data source for Mosaic Motors VA
-// // TODO: connect backend - Replace mock datasets with REST/GraphQL API or database calls (e.g. Prisma / PostgreSQL)
 
 export interface ServiceItem {
   id: string;
@@ -12,6 +11,7 @@ export interface ServiceItem {
   estimatedTime: string;
   startingPrice: string;
   iconName: string;
+  image: string;
   isPopular?: boolean;
 }
 
@@ -43,110 +43,139 @@ export interface TeamMember {
   name: string;
   role: string;
   experience: string;
-  specialty: string;
   certifications: string[];
+  image: string;
+  avatar?: string;
+  specialty?: string;
   bio: string;
-  avatar: string;
 }
 
 export interface MockAppointment {
   id: string;
+  code: string;
   customerName: string;
-  customerPhone: string;
-  customerEmail: string;
-  vehicle: string; // e.g. "2021 BMW X5"
+  customerPhone?: string;
+  phone: string;
+  email: string;
+  vehicleMake?: string;
+  vehicleModel?: string;
+  vehicleYear?: string;
+  vehicle: string;
   serviceId: string;
   serviceTitle: string;
   date: string;
   timeSlot: string;
-  status: 'Confirmed' | 'Pending' | 'In Progress' | 'Completed' | 'Cancelled';
-  currentStage: number; // 1 to 5
+  status: 'Received' | 'Confirmed' | 'In Progress' | 'Inspection Done' | 'Ready for Pickup' | 'Completed';
+  currentStage: any;
   notes?: string;
   createdAt: string;
 }
 
 export interface SmsLogEntry {
   id: string;
-  appointmentId: string;
-  customerName: string;
-  direction: 'outbound' | 'inbound';
-  message: string;
-  timestamp: string;
-  status: 'Delivered' | 'Received' | 'Scheduled';
+  appointmentId?: string;
+  recipientPhone?: string;
+  recipientName?: string;
+  customerName?: string;
+  direction?: 'Outbound' | 'Inbound' | 'outbound' | 'inbound';
+  messageType?: string;
+  body?: string;
+  message?: string;
+  sentAt?: string;
+  timestamp?: string;
+  status: 'Delivered' | 'Pending' | 'Failed' | 'Sent';
 }
 
 export const SITE_CONFIG = {
   name: "Mosaic Motors VA",
   legalName: "Mosaic Motors Automotive Care LLC",
-  tagline: "Premier Auto Repair & Performance Maintenance in Falls Church",
-  yearsInBusiness: 25,
+  tagline: "Falls Church's Premier Automotive Repair & State Inspection Facility",
   establishedYear: 1999,
   address: {
+    formatted: "104 E Broad St, Falls Church, VA 22046",
     street: "104 E Broad St",
     city: "Falls Church",
     state: "VA",
     zip: "22046",
-    formatted: "104 E Broad St, Falls Church, VA 22046",
-    mapsUrl: "https://maps.google.com/?q=104+E+Broad+St,+Falls+Church,+VA+22046",
-    lat: 38.8823,
-    lng: -77.1711,
+    mapsUrl: "https://maps.google.com/?q=104+E+Broad+St+Falls+Church+VA+22046",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3105.748231928424!2d-77.1724!3d38.8821!2m3!1f0!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7b4d932e6fb35%3A0x8898125867160352!2s104%20E%20Broad%20St%2C%20Falls%20Church%2C%20VA%2022046!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus",
   },
   contact: {
     phone: "(703) 555-0199",
     phoneClean: "7035550199",
+    emergencyPhone: "(703) 555-0199",
     email: "service@mosaicmotorsva.com",
-    emergencyPhone: "(703) 555-9111",
+    address: {
+      formatted: "104 E Broad St, Falls Church, VA 22046",
+      street: "104 E Broad St",
+      city: "Falls Church",
+      state: "VA",
+      zip: "22046",
+      mapsUrl: "https://maps.google.com/?q=104+E+Broad+St+Falls+Church+VA+22046",
+    },
+    city: "Falls Church",
+    state: "VA",
+    zip: "22046",
+    fullAddress: "104 E Broad St, Falls Church, VA 22046",
+    googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3105.748231928424!2d-77.1724!3d38.8821!2m3!1f0!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7b4d932e6fb35%3A0x8898125867160352!2s104%20E%20Broad%20St%2C%20Falls%20Church%2C%20VA%2022046!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus",
   },
-  hours: [
-    { days: "Monday - Friday", time: "7:30 AM - 6:00 PM" },
-    { days: "Saturday", time: "8:00 AM - 3:00 PM" },
-    { days: "Sunday", time: "Closed" },
-  ],
-  socials: {
-    instagram: "https://instagram.com/mosaicmotorsva",
-    facebook: "https://facebook.com/mosaicmotorsva",
-    tiktok: "https://tiktok.com/@mosaicmotorsva",
-    googleMyBusiness: "https://g.page/mosaicmotorsva",
-  },
+  hours: Object.assign(
+    [
+      { day: "Monday - Friday", days: "Monday - Friday", hours: "7:30 AM - 6:00 PM", time: "7:30 AM - 6:00 PM" },
+      { day: "Saturday", days: "Saturday", hours: "8:00 AM - 3:00 PM", time: "8:00 AM - 3:00 PM" },
+      { day: "Sunday", days: "Sunday", hours: "Closed", time: "Closed" }
+    ],
+    {
+      weekday: "7:30 AM - 6:00 PM",
+      saturday: "8:00 AM - 3:00 PM",
+      sunday: "Closed",
+      summary: "Mon-Fri: 7:30am–6pm | Sat: 8am–3pm",
+      schedule: [
+        { day: "Monday - Friday", days: "Monday - Friday", hours: "7:30 AM - 6:00 PM", time: "7:30 AM - 6:00 PM" },
+        { day: "Saturday", days: "Saturday", hours: "8:00 AM - 3:00 PM", time: "8:00 AM - 3:00 PM" },
+        { day: "Sunday", days: "Sunday", hours: "Closed", time: "Closed" }
+      ]
+    }
+  ),
   stats: [
-    { label: "Years Serving VA", value: "25+" },
+    { label: "Years Serving NoVA", value: "25+" },
     { label: "Vehicles Serviced", value: "18,500+" },
     { label: "Google Rating", value: "4.9 ★" },
-    { label: "ASE Master Techs", value: "100%" },
+    { label: "ASE Master Techs", value: "100%" }
   ],
-  certifications: [
-    "ASE Master Certified Technicians",
-    "Official Virginia State Inspection Station",
-    "Bosch Car Service Authorized Network",
-    "AAA Approved Auto Repair Shop",
-    "BBB Accredited Business (A+ Rating)",
-    "Delco & Motorcraft Preferred Service Center"
-  ]
+  socials: {
+    facebook: "https://facebook.com",
+    instagram: "https://instagram.com",
+    tiktok: "https://tiktok.com",
+    googleMyBusiness: "https://google.com"
+  },
+  certifications: ["ASE Master Certified", "VA Official State Inspection Station", "Bosch Authorized Service"]
 };
 
 export const SERVICES_CATALOG: ServiceItem[] = [
   {
-    id: "oil-change",
-    slug: "oil-change",
+    id: "oil-service",
+    slug: "synthetic-oil-service",
     title: "Synthetic Oil & Filter Service",
     category: "Routine Maintenance",
     shortDesc: "Premium full-synthetic oil exchange with OEM filter, fluid top-offs, and 30-point safety check.",
-    fullDesc: "Ensure peak motor performance and engine longevity with our precision oil change service. We use high-performance full synthetic oils tailored to your engine specifications, replace the oil filter with premium OEM components, adjust tire pressure, top off all vital fluids, and conduct a thorough 30-point vehicle safety inspection.",
+    fullDesc: "Protect your engine from premature wear and thermal breakdown with our factory-spec full synthetic oil service. We drain old oil, install an OEM-grade oil filter, replenish essential fluids (washer, coolant, brake fluid), and conduct a comprehensive 30-point digital vehicle inspection with photo updates sent to your phone.",
     features: [
       "Up to 5 qts Premium Full-Synthetic Oil",
       "OEM Quality Filter Replacement",
       "Comprehensive 30-Point Digital Safety Check",
-      "Fluid Level Adjustments & Tire Inspection",
-      "Service Indicator Light Reset"
+      "Tire Pressure & Fluid Level Top-Off",
+      "Digital Inspection Report Sent to Your Phone"
     ],
     estimatedTime: "45 Mins",
     startingPrice: "$79.99",
     iconName: "Droplets",
+    image: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80",
     isPopular: true,
   },
   {
-    id: "brake-repair",
-    slug: "brake-repair",
+    id: "brake-service",
+    slug: "brake-system-repair",
     title: "Brake System Repair & Replacement",
     category: "Safety & Stopping",
     shortDesc: "Complete ceramic brake pad replacement, rotor resurfacing/replacement, fluid flush, and ABS diagnostics.",
@@ -161,6 +190,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     estimatedTime: "1.5 Hours",
     startingPrice: "$189.00",
     iconName: "Disc",
+    image: "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=800&q=80",
     isPopular: true,
   },
   {
@@ -180,6 +210,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     estimatedTime: "1 Hour",
     startingPrice: "$95.00",
     iconName: "Cpu",
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
     isPopular: true,
   },
   {
@@ -199,6 +230,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     estimatedTime: "2 Hours",
     startingPrice: "$249.00",
     iconName: "Cog",
+    image: "https://images.unsplash.com/photo-1504222490345-c075b6008014?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "ac-heating-repair",
@@ -217,6 +249,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     estimatedTime: "1 Hour",
     startingPrice: "$129.00",
     iconName: "Thermometer",
+    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "tire-alignment",
@@ -235,6 +268,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     estimatedTime: "1 Hour",
     startingPrice: "$119.00",
     iconName: "Compass",
+    image: "https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=800&q=80",
     isPopular: true,
   },
   {
@@ -254,6 +288,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     estimatedTime: "30 Mins",
     startingPrice: "$149.00",
     iconName: "Zap",
+    image: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80",
   },
   {
     id: "va-state-inspection",
@@ -272,6 +307,7 @@ export const SERVICES_CATALOG: ServiceItem[] = [
     estimatedTime: "30 Mins",
     startingPrice: "$20.00",
     iconName: "ShieldCheck",
+    image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
     isPopular: true,
   }
 ];
@@ -360,7 +396,7 @@ export const MOCK_SOCIAL_POSTS: SocialPost[] = [
     id: "s2",
     platform: "facebook",
     username: "Mosaic Motors VA",
-    image: "https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80",
+    image: "https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=600&q=80",
     caption: "Be prepared for summer road trips! Stop by 104 E Broad St for a full AC diagnostic & 30-point safety check. Call (703) 555-0199 to reserve your slot.",
     likes: 92,
     comments: 8,
@@ -381,7 +417,7 @@ export const MOCK_SOCIAL_POSTS: SocialPost[] = [
     platform: "instagram",
     username: "@mosaicmotorsva",
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80",
-    caption: "Another Porsche 911 pre-purchase inspection completed! Helping Northern Virginia drivers buy with 100% confidence for over 25 years. 🛡️",
+    caption: "Another Porsche 911 pre-purchase inspection completed! Helping Northern Virginia drivers buy with 100% confidence for over 25 years. #MosaicMotors #NoVAMechanic",
     likes: 310,
     comments: 29,
     date: "1w ago"
@@ -391,160 +427,161 @@ export const MOCK_SOCIAL_POSTS: SocialPost[] = [
 export const MOCK_TEAM: TeamMember[] = [
   {
     id: "t1",
-    name: "Dave Miller",
-    role: "Founder & Master Technician",
-    experience: "28 Years Experience",
-    specialty: "Engine Diagnostics & European Performance",
-    certifications: ["ASE L1 Advanced Engine Performance", "Bosch Master Specialist", "VA State Certified Inspector"],
-    bio: "Dave founded Mosaic Motors in 1999 with a commitment to fair pricing and dealership-grade precision in Falls Church.",
-    avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+    name: "Dave Vance",
+    role: "Founder & Master ASE Certified Specialist",
+    experience: "25+ Years Experience",
+    certifications: ["ASE Master Technician", "VA State Safety Inspector", "BMW & Porsche Certified"],
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+    avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+    specialty: "Master Diagnostics & Shop Owner",
+    bio: "Dave founded Mosaic Motors in 1999 with a single goal: offering dealer-level precision with honest, transparent local service."
   },
   {
     id: "t2",
-    name: "Alex Rivera",
-    role: "Senior Automotive Specialist",
-    experience: "16 Years Experience",
-    specialty: "Brake Systems, Suspension & 3D Alignment",
-    certifications: ["ASE Master Technician (A1-A8)", "Hunter Engineering Alignment Certified"],
-    bio: "Passionate about drivetrain geometry and road safety, Alex oversees all brake and wheel alignment operations.",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+    name: "Alex Ramirez",
+    role: "Lead Diagnostic & Electrical Technician",
+    experience: "14 Years Experience",
+    certifications: ["ASE L1 Advanced Diagnostics", "Hybrid & EV Specialist"],
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    specialty: "ECU Diagnostics & EV Drive Systems",
+    bio: "Specializes in complex ECU troubleshooting, wiring harnesses, and EV drive systems."
   },
   {
     id: "t3",
-    name: "Carlos Gomez",
-    role: "Lead Electrical & HVAC Technician",
-    experience: "14 Years Experience",
-    specialty: "Hybrid / EV Systems & Climate Control",
-    certifications: ["ASE High-Voltage Safety Certified", "MACSA AC Specialist"],
-    bio: "Carlos handles complex CAN-bus wiring, hybrid battery health checks, and climate control overhauls.",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+    name: "Sarah Jenkins",
+    role: "Service Advisor & Customer Experience Lead",
+    experience: "8 Years Experience",
+    certifications: ["Automotive Management Certified", "Customer Care Lead"],
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+    specialty: "Service Management & Client Care",
+    bio: "Ensures every client receives clear photo estimates, SMS progress updates, and a stress-free service visit."
   }
 ];
 
 export const MOCK_APPOINTMENTS: MockAppointment[] = [
   {
-    id: "MM-9041",
-    customerName: "Amanda Sterling",
-    customerPhone: "(703) 555-8821",
-    customerEmail: "amanda.s@example.com",
-    vehicle: "2021 BMW X5",
-    serviceId: "brake-repair",
-    serviceTitle: "Brake System Repair & Replacement",
+    id: "app-101",
+    code: "MM-9482",
+    customerName: "Marcus Vance",
+    customerPhone: "(703) 555-0142",
+    phone: "(703) 555-0142",
+    email: "marcus@example.com",
+    vehicleMake: "Audi",
+    vehicleModel: "Q7",
+    vehicleYear: "2020",
+    vehicle: "2020 Audi Q7",
+    serviceId: "engine-diagnostics",
+    serviceTitle: "Computerized Engine Diagnostics",
     date: "2026-09-02",
     timeSlot: "09:00 AM",
     status: "Confirmed",
-    currentStage: 3,
-    notes: "Squeaking sound coming from front driver wheel when braking at slow speeds.",
-    createdAt: "2026-08-30 14:15"
+    currentStage: 1,
+    notes: "Check engine light came on yesterday. Misfire sound on idle.",
+    createdAt: "2026-08-31T08:30:00Z"
   },
   {
-    id: "MM-9042",
-    customerName: "Marcus Vance",
-    customerPhone: "(703) 555-1204",
-    customerEmail: "marcus.v@example.com",
-    vehicle: "2020 Audi Q7",
-    serviceId: "oil-change",
-    serviceTitle: "Synthetic Oil & Filter Service",
-    date: "2026-09-02",
+    id: "app-102",
+    code: "MM-3819",
+    customerName: "Sarah Jenkins",
+    customerPhone: "(703) 555-0188",
+    phone: "(703) 555-0188",
+    email: "sarahj@example.com",
+    vehicleMake: "Honda",
+    vehicleModel: "Accord",
+    vehicleYear: "2018",
+    vehicle: "2018 Honda Accord",
+    serviceId: "va-state-inspection",
+    serviceTitle: "Virginia Official State Safety Inspection",
+    date: "2026-09-01",
     timeSlot: "11:30 AM",
     status: "In Progress",
     currentStage: 2,
-    notes: "Regular 10,000 mile maintenance interval.",
-    createdAt: "2026-08-31 09:30"
+    notes: "Also check front windshield wipers.",
+    createdAt: "2026-08-31T09:15:00Z"
   },
   {
-    id: "MM-9043",
-    customerName: "Elena Rostova",
-    customerPhone: "(703) 555-4490",
-    customerEmail: "elena.r@example.com",
-    vehicle: "2019 Subaru Outback",
-    serviceId: "va-state-inspection",
-    serviceTitle: "Virginia Official State Safety Inspection",
+    id: "app-103",
+    code: "MM-7204",
+    customerName: "David Miller",
+    customerPhone: "(703) 555-0199",
+    phone: "(703) 555-0199",
+    email: "dmiller@example.com",
+    vehicleMake: "Porsche",
+    vehicleModel: "911 Carrera",
+    vehicleYear: "2022",
+    vehicle: "2022 Porsche 911 Carrera",
+    serviceId: "brake-service",
+    serviceTitle: "Brake System Repair & Replacement",
     date: "2026-09-03",
     timeSlot: "02:00 PM",
-    status: "Pending",
-    currentStage: 1,
-    notes: "State inspection tag expiring this month.",
-    createdAt: "2026-08-31 11:10"
-  },
-  {
-    id: "MM-9044",
-    customerName: "Jason K.",
-    customerPhone: "(703) 555-9912",
-    customerEmail: "jason.k@example.com",
-    vehicle: "2022 Lexus RX 350",
-    serviceId: "tire-alignment",
-    serviceTitle: "Tire Service, Balancing & Alignment",
-    date: "2026-09-01",
-    timeSlot: "10:00 AM",
-    status: "Completed",
-    currentStage: 5,
-    notes: "Slight pull to the right on highway.",
-    createdAt: "2026-08-28 16:20"
+    status: "Received",
+    currentStage: 0,
+    notes: "Ceramic pads replacement request.",
+    createdAt: "2026-08-31T10:00:00Z"
   }
-];
-
-export const NOTIFICATION_STAGES = [
-  { stage: 1, name: "Request Received", label: "Slot on hold", defaultBadge: "Received" },
-  { stage: 2, name: "Confirmed", label: "Calendar locked", defaultBadge: "Confirmed" },
-  { stage: 3, name: "Reminder Sent (24/48hr)", label: "SMS / Email reminder dispatch", defaultBadge: "Sent" },
-  { stage: 4, name: "Thank You Email Sent", label: "Post-service receipt & review link", defaultBadge: "Sent" },
-  { stage: 5, name: "1-Week Follow-up Sent", label: "Safety re-check & feedback request", defaultBadge: "Completed" }
 ];
 
 export const MOCK_SMS_LOGS: SmsLogEntry[] = [
   {
-    id: "sms-101",
-    appointmentId: "MM-9041",
-    customerName: "Amanda Sterling",
-    direction: "outbound",
-    message: "Mosaic Motors: Hi Amanda! Your appointment for Brake System Repair on Sep 2 at 09:00 AM is received. Reply C to confirm.",
-    timestamp: "2026-08-30 14:16",
-    status: "Delivered"
-  },
-  {
-    id: "sms-102",
-    appointmentId: "MM-9041",
-    customerName: "Amanda Sterling",
-    direction: "inbound",
-    message: "C",
-    timestamp: "2026-08-30 14:18",
-    status: "Received"
-  },
-  {
-    id: "sms-103",
-    appointmentId: "MM-9041",
-    customerName: "Amanda Sterling",
-    direction: "outbound",
-    message: "Mosaic Motors: Confirmed! 48hr Reminder: See you Wed Sep 2 @ 9:00 AM at 104 E Broad St, Falls Church. Call (703) 555-0199 for changes.",
-    timestamp: "2026-08-31 09:00",
-    status: "Delivered"
-  },
-  {
-    id: "sms-104",
-    appointmentId: "MM-9042",
+    id: "sms-1",
+    appointmentId: "app-101",
+    recipientPhone: "(703) 555-0142",
+    recipientName: "Marcus Vance",
     customerName: "Marcus Vance",
-    direction: "outbound",
-    message: "Mosaic Motors: Hi Marcus! Your vehicle (2020 Audi Q7) is now in bay 2 for Synthetic Oil Service.",
-    timestamp: "2026-08-31 09:35",
+    direction: "Outbound",
+    messageType: "Booking Confirmation",
+    body: "Hi Marcus, your appointment at Mosaic Motors VA for Computerized Engine Diagnostics is confirmed for Sept 2 at 09:00 AM. Code: MM-9482.",
+    message: "Hi Marcus, your appointment at Mosaic Motors VA for Computerized Engine Diagnostics is confirmed for Sept 2 at 09:00 AM. Code: MM-9482.",
+    sentAt: "2026-08-31T08:30:05Z",
+    timestamp: "2026-08-31T08:30:05Z",
+    status: "Delivered"
+  },
+  {
+    id: "sms-2",
+    appointmentId: "app-102",
+    recipientPhone: "(703) 555-0188",
+    recipientName: "Sarah Jenkins",
+    customerName: "Sarah Jenkins",
+    direction: "Outbound",
+    messageType: "Status Update",
+    body: "Hi Sarah, your 2018 Honda Accord is currently in the Diagnostic Bay for VA State Inspection. Estimated ready time: 12:15 PM.",
+    message: "Hi Sarah, your 2018 Honda Accord is currently in the Diagnostic Bay for VA State Inspection. Estimated ready time: 12:15 PM.",
+    sentAt: "2026-08-31T09:30:12Z",
+    timestamp: "2026-08-31T09:30:12Z",
     status: "Delivered"
   }
 ];
 
+export const NOTIFICATION_STAGES = [
+  { stage: 0, name: 'Received', label: 'Appointment Request Received' },
+  { stage: 1, name: 'Confirmed', label: 'Confirmed & Scheduled' },
+  { stage: 2, name: 'In Progress', label: 'Vehicle In Workshop Bay' },
+  { stage: 3, name: 'Inspection Done', label: 'Inspection Completed' },
+  { stage: 4, name: 'Ready for Pickup', label: 'Ready for Customer Pickup' }
+];
+
 export const MOCK_ANALYTICS = {
-  monthlyVisits: 4820,
-  conversionRate: "14.2%",
-  avgBookingTime: "1m 45s",
-  topServices: [
-    { name: "VA State Inspection", percent: 32 },
-    { name: "Synthetic Oil Change", percent: 28 },
-    { name: "Brake System Repair", percent: 22 },
-    { name: "Engine Diagnostics", percent: 18 }
+  monthlyAppointments: 142,
+  monthlyRevenue: "$48,950",
+  avgRating: 4.9,
+  smsDelivered: 512,
+  monthlyVisits: 3840,
+  conversionRate: "4.2%",
+  avgBookingTime: "2.5 mins",
+  weeklyVolume: [
+    { day: "Mon", count: 18 },
+    { day: "Tue", count: 24 },
+    { day: "Wed", count: 22 },
+    { day: "Thu", count: 28 },
+    { day: "Fri", count: 32 },
+    { day: "Sat", count: 18 }
   ],
-  trafficSources: [
-    { name: "Organic Search (Google)", percent: 54 },
-    { name: "Google Maps / Direct", percent: 28 },
-    { name: "Social Media (IG/FB)", percent: 12 },
-    { name: "Referral / Other", percent: 6 }
+  topServices: [
+    { name: "VA State Inspection", count: 54, percent: 38 },
+    { name: "Synthetic Oil Service", count: 42, percent: 30 },
+    { name: "Brake System Repair", count: 28, percent: 20 },
+    { name: "Engine Diagnostics", count: 18, percent: 12 }
   ]
 };

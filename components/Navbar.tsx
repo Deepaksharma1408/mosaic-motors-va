@@ -37,6 +37,14 @@ export default function Navbar() {
     return false;
   };
 
+  const handleLogoClick = (e: React.MouseEvent) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.location.reload();
+    }
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full transition-all duration-200">
       {/* Top Announcement Bar */}
@@ -75,8 +83,8 @@ export default function Navbar() {
       <nav className="glass-nav py-3.5 px-4 md:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
-          {/* Logo & Brand Identity */}
-          <Link href="/" className="flex items-center gap-3 group">
+          {/* Logo & Brand Identity (Click to scroll to top & refresh Home) */}
+          <Link href="/" onClick={handleLogoClick} className="flex items-center gap-3 group">
             <div className="w-11 h-11 rounded-xl bg-gradient-navy flex items-center justify-center text-white shadow-md shadow-blue-900/20 group-hover:scale-105 transition-transform">
               <Wrench className="w-6 h-6 text-blue-400 stroke-[2.2]" />
             </div>
