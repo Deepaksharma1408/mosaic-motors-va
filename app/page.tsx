@@ -19,16 +19,11 @@ import {
   ArrowRight, 
   Award, 
   DollarSign, 
-  Sparkles,
-  Play,
-  Pause,
-  Volume2,
-  VolumeX
+  Sparkles
 } from 'lucide-react';
 
 export default function HomePage() {
   const { openBooking } = useBooking();
-  const [isPlaying, setIsPlaying] = useState(true);
 
   const topServices = SERVICES_CATALOG.slice(0, 6);
 
@@ -62,32 +57,40 @@ export default function HomePage() {
   return (
     <div className="space-y-20 pb-20">
       
-      {/* 1. HERO SECTION WITH 70% HEIGHT BACKGROUND VIDEO */}
-      <section className="relative min-h-[70vh] flex items-center pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden bg-slate-900 border-b border-slate-800">
+      {/* 1. HERO SECTION WITH HIGH-RELIABILITY BACKGROUND VIDEO */}
+      <section className="relative min-h-[70vh] flex items-center pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden bg-slate-950 border-b border-slate-800">
         
-        {/* Background Video Layer (Autoplay, Loop, Muted) */}
+        {/* Background Video Layer (Autoplay, Loop, Muted, with Poster Fallback) */}
         <div className="absolute inset-0 z-0">
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="w-full h-full object-cover opacity-35 filter contrast-110 brightness-90"
+            poster="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1600&q=80"
+            className="w-full h-full object-cover opacity-45 filter contrast-125 brightness-90"
           >
+            <source 
+              src="https://cdn.coverr.co/videos/coverr-car-mechanic-working-on-a-car-5412/1080p.mp4" 
+              type="video/mp4" 
+            />
             <source 
               src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-mechanic-working-on-a-car-engine-42722-large.mp4" 
               type="video/mp4" 
             />
-            {/* Fallback secondary CDN */}
-            <source 
-              src="https://assets.mixkit.co/videos/preview/mixkit-mechanic-inspecting-a-car-engine-42721-large.mp4" 
-              type="video/mp4" 
-            />
           </video>
 
+          {/* Fallback Workshop Background Image in case video is blocked */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-overlay pointer-events-none"
+            style={{
+              backgroundImage: `url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1600&q=80')`
+            }}
+          />
+
           {/* Luxury Ambient Overlay Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-blue-950/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-blue-950/50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/70" />
           <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
         </div>
 
@@ -163,7 +166,7 @@ export default function HomePage() {
               </div>
             </motion.div>
 
-            {/* Hero Live Workshop Video Preview Showcase Column */}
+            {/* Hero Live Workshop Video Showcase Column */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -171,24 +174,36 @@ export default function HomePage() {
               className="lg:col-span-5 relative"
             >
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 aspect-[4/3] group bg-slate-950">
-                {/* Foreground Video Loop */}
+                {/* Foreground Video Loop with Image Poster Fallback */}
                 <video
                   autoPlay
                   loop
                   muted
                   playsInline
+                  poster="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80"
                   className="w-full h-full object-cover"
                 >
+                  <source 
+                    src="https://cdn.coverr.co/videos/coverr-car-mechanic-working-on-a-car-5412/1080p.mp4" 
+                    type="video/mp4" 
+                  />
                   <source 
                     src="https://assets.mixkit.co/videos/preview/mixkit-mechanic-inspecting-a-car-engine-42721-large.mp4" 
                     type="video/mp4" 
                   />
                 </video>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+                {/* Fallback Workshop Image */}
+                <img
+                  src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80"
+                  alt="Mosaic Motors Master Bay"
+                  className="w-full h-full object-cover absolute inset-0 -z-10"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
 
                 {/* Top Live Badge */}
-                <div className="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-white border border-slate-700 flex items-center gap-2">
+                <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-white border border-slate-700 flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                   <span>Live Workshop Feed</span>
                 </div>
