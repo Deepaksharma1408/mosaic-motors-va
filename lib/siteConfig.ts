@@ -29,7 +29,7 @@ export interface ReviewItem {
 
 export interface SocialPost {
   id: string;
-  platform: 'instagram' | 'facebook' | 'tiktok';
+  platform: 'instagram' | 'facebook' | 'tiktok' | 'youtube';
   username: string;
   image: string;
   caption: string;
@@ -414,10 +414,10 @@ export const MOCK_SOCIAL_POSTS: SocialPost[] = [
   },
   {
     id: "s4",
-    platform: "instagram",
-    username: "@mosaicmotorsva",
+    platform: "youtube",
+    username: "Mosaic Motors VA",
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80",
-    caption: "Another Porsche 911 pre-purchase inspection completed! Helping Northern Virginia drivers buy with 100% confidence for over 25 years. #MosaicMotors #NoVAMechanic",
+    caption: "Watch master technician Dave perform a complete 3D laser alignment and brake rotor resurfacing in our Falls Church facility! 🎥🔧 #MosaicMotors #AutoRepair #FallsChurch",
     likes: 310,
     comments: 29,
     date: "1w ago"
