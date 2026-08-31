@@ -79,8 +79,8 @@ export default function ServiceCard({ service, compact = false }: ServiceCardPro
           </div>
         )}
 
-        {/* Icon Floating Badge */}
-        <div className="absolute -bottom-4 right-6 w-11 h-11 rounded-2xl bg-blue-600 border-2 border-white flex items-center justify-center shadow-lg group-hover:bg-slate-900 group-hover:scale-110 transition-all duration-300">
+        {/* Icon Floating Badge - Positioned safely inside banner */}
+        <div className="absolute bottom-3 right-3 w-10 h-10 rounded-xl bg-blue-600/90 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-lg group-hover:bg-slate-900 group-hover:scale-110 transition-all duration-300">
           {renderIcon(service.iconName)}
         </div>
       </div>

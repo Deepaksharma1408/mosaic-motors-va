@@ -57,7 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth`}>
-      <body className="min-h-screen flex flex-col bg-[#fafcff] text-slate-900 antialiased">
+      <body className="min-h-screen flex flex-col bg-[#fafcff] text-slate-900 antialiased overflow-x-hidden w-full">
         <BookingProvider>
           <Navbar />
           <main className="flex-1">
